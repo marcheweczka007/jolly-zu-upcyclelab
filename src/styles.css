@@ -4,8 +4,8 @@
 
 @custom-variant dark (&:is(.dark *));
 
-/* JollyZu — bold sustainable streetwear brand
- * Cream canvas, ink ink, mustard + purple punches, fresh leaf accent.
+/* JollyZu — quiet, editorial upcycling studio.
+ * The product photography and copy stay expressive; the surrounding UI stays calm.
  */
 
 @theme inline {
@@ -43,23 +43,23 @@
   --color-coral: var(--coral);
   --color-hot-pink: var(--hot-pink);
 
-  --font-display: "Anton", "Impact", "Haettenschweiler", sans-serif;
-  --font-condensed: "Anton", "Impact", "Haettenschweiler", sans-serif;
-  --font-sans: "Inter", system-ui, sans-serif;
+  --font-display: "Arial", "Helvetica Neue", sans-serif;
+  --font-condensed: "Arial", "Helvetica Neue", sans-serif;
+  --font-sans: "Arial", "Helvetica Neue", sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, monospace;
 }
 
 :root {
-  --radius: 0.5rem;
+  --radius: 0.75rem;
 
   /* Brand palette */
-  --cream: oklch(0.965 0.025 90);
-  --ink: oklch(0.18 0.02 270);
-  --mustard: oklch(0.78 0.16 80);
-  --purple-deep: oklch(0.42 0.18 305);
-  --leaf: oklch(0.7 0.17 145);
-  --coral: oklch(0.72 0.18 30);
-  --hot-pink: oklch(0.82 0.16 350);
+  --cream: #f6f6f1;
+  --ink: #191918;
+  --mustard: #dbe8c8;
+  --purple-deep: #2d2d2a;
+  --leaf: #c8d8b6;
+  --coral: #e5d7c8;
+  --hot-pink: #eadfd8;
 
   /* Semantic */
   --background: var(--cream);
@@ -78,12 +78,12 @@
   --accent-foreground: var(--cream);
   --destructive: oklch(0.577 0.245 27.325);
   --destructive-foreground: oklch(0.984 0 0);
-  --border: oklch(0.18 0.02 270 / 0.12);
-  --input: oklch(0.18 0.02 270 / 0.18);
-  --ring: var(--purple-deep);
+  --border: rgb(25 25 24 / 18%);
+  --input: rgb(25 25 24 / 25%);
+  --ring: var(--ink);
 
-  --shadow-brutal: 6px 6px 0 0 var(--ink);
-  --shadow-brutal-lg: 10px 10px 0 0 var(--ink);
+  --shadow-brutal: none;
+  --shadow-brutal-lg: none;
   --gradient-sun: linear-gradient(135deg, var(--mustard), var(--coral));
   --gradient-night: linear-gradient(135deg, var(--purple-deep), var(--ink));
   --gradient-pride: linear-gradient(
@@ -131,14 +131,28 @@
 
   h1, h2, h3, h4 {
     font-family: var(--font-display);
-    letter-spacing: 0.04em;
-    line-height: 1.05;
-    text-transform: uppercase;
+    letter-spacing: -0.045em;
+    line-height: 0.98;
+    text-transform: none;
+    font-weight: 700;
   }
 
   ::selection {
     background: var(--mustard);
     color: var(--ink);
+  }
+}
+
+/* Editorial surface treatment. These selectors intentionally soften the existing
+   utility-heavy layout without touching imagery, copy, or interaction behavior. */
+@layer utilities {
+  .rounded-2xl { border-radius: 1rem; }
+  .rounded-full { border-radius: 999px; }
+  .shadow-brutal, .shadow-brutal-lg { box-shadow: none !important; }
+  .border-2 { border-width: 1px; }
+  .text-display, .text-condensed {
+    letter-spacing: -0.045em;
+    text-transform: none;
   }
 }
 
@@ -209,3 +223,18 @@
   from { transform: rotate(0deg); }
   to { transform: rotate(360deg); }
 }
+
+/* Final cascade overrides for the new minimal direction. */
+h1, h2, h3, h4,
+.text-display, .text-condensed {
+  font-family: Arial, "Helvetica Neue", sans-serif;
+  letter-spacing: -0.045em;
+  text-transform: none;
+}
+
+h1 {
+  font-size: clamp(3.5rem, 7vw, 6.5rem);
+  font-weight: 900;
+  line-height: 0.86;
+}
+h2 { font-size: clamp(2.5rem, 5vw, 5rem); }

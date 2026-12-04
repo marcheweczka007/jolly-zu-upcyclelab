@@ -41,12 +41,7 @@ function Index() {
               Made in Scotland · 0% new fabric
             </div>
             <h1 className="text-display text-[11vw] md:text-[5.5rem] lg:text-[6.5rem]">
-              One-of-kind bags
-              <br />
-              made from{" "}
-              <span className="bg-mustard px-3 inline-block -rotate-1">pre-loved textiles.</span>
-              <br />
-              {/* <span className="text-purple-deep">for everyday use.</span> */}
+              A collection of unique handmade items, created to be used, loved and kept.
             </h1>
             <p className="mt-8 max-w-lg text-lg text-ink/70 md:text-xl">
               JollyZu Upcycle Lab - handmade in Scotland from rescued textiles. Durable, practical,
